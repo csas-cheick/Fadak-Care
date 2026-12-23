@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Lexend : police conçue pour faciliter la lecture, quel que soit le niveau de lecture. */
+  --font-sans: 'Lexend Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Couleurs du logo FadakCare */
+  --color-navy: #040947;
+  --color-navy-soft: #141c63;
+  --color-brand: #2ae679;
+  --color-brand-dark: #1fcf68;
+  /* Vert lisible sur fond clair (contraste 5,2:1 sur blanc) */
+  --color-brand-ink: #0f7d44;
+  --color-mist: #eef2fb;
+  --color-body: #4a5578;
+  --color-line: #dde3f0;
+  --shadow-float: 0 24px 60px rgb(4 9 71 / 0.18);
+  --shadow-card: 0 12px 40px rgb(4 9 71 / 0.07);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { @apply bg-white font-sans text-[16.5px] leading-[1.65] text-body antialiased; overflow-x: clip; }
+  h1, h2, h3, h4 { @apply font-semibold text-navy; text-wrap: balance; letter-spacing: -0.015em; }
+  p { text-wrap: pretty; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-brand-ink); outline-offset: 3px; }
+}
+
+@utility shell { margin-inline: auto; width: 100%; max-width: 1240px; padding-inline: 1.25rem; }
+@utility section { padding-block: 4.5rem; @media (width >= 64rem) { padding-block: 7rem; } }
+/* Échelle des titres : 68 / 44 / 26 px sur grand écran */
+@utility display { font-size: clamp(2.4rem, 5.4vw, 4.25rem); line-height: 1.04; font-weight: 600; letter-spacing: -0.03em; }
+@utility heading { font-size: clamp(1.85rem, 3.4vw, 2.75rem); line-height: 1.12; font-weight: 600; letter-spacing: -0.025em; }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility vertical { writing-mode: vertical-rl; transform: rotate(180deg); }
+@utility lead { font-size: clamp(1.06rem, 1.5vw, 1.2rem); line-height: 1.6; }
+
+/* L'orbite du logo se dessine à l'ouverture. */
+.orbit-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: orbit-draw 1.6s 0.2s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+@keyframes orbit-draw { to { stroke-dashoffset: 0; } }
+
+/* Sections de l'accueil : apparition au défilement. */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.from-left { transform: translateX(-36px); }
+.reveal.from-right { transform: translateX(36px); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .orbit-draw { animation: none; stroke-dashoffset: 0; }
+  .reveal.reveal { opacity: 1; transform: none; transition: none; }
+}
